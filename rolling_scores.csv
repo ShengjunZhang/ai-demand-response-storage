@@ -1,0 +1,9 @@
+week,rule,pass_all,missed_work,missed_jobs,call_excess_peak,call_excess_sum,breached_call_hours,feeder_excess_peak,compute_excess_peak,terminal_error
+5,call_first,False,158.55827777920385,36,26.706833333306008,36.765888888754716,2,5.684341886080802e-14,0.0,0.0
+5,recharge_aware,True,0.0,0,0.0,0.0,0,0.0,0.0,0.0
+6,call_first,True,0.0,0,0.0,0.0,0,0.0,0.0,0.0
+6,recharge_aware,True,0.0,0,0.0,0.0,0,0.0,0.0,0.0
+7,call_first,True,0.0,0,0.0,0.0,0,0.0,0.0,0.0
+7,recharge_aware,True,0.0,0,0.0,0.0,0,0.0,0.0,0.0
+8,call_first,True,0.0,0,0.0,0.0,0,0.0,0.0,0.0
+8,recharge_aware,True,0.0,0,0.0,0.0,0,0.0,0.0,0.0

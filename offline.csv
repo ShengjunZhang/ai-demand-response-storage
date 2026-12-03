@@ -1,0 +1,5 @@
+week,negative_cap_hours,fixed_only_power_violations,fixed_only_compute_violations,rigid_status,rigid_minimum,rigid_fits,joint_status,joint_minimum,joint_fits
+5,0,0,0,optimal,80.38456140341479,True,optimal,38.70093567237338,True
+6,0,0,0,optimal,80.38456140341472,True,optimal,61.55766081861117,True
+7,0,0,0,optimal,80.38456140341472,True,optimal,75.92959064318084,True
+8,0,0,0,optimal,80.38456140341474,True,optimal,73.0298830408538,True
