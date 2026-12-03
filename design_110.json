@@ -1,0 +1,18 @@
+{
+  "phase": 110,
+  "date": "2026-11-18",
+  "source": "Frozen Phase109 inputs and all 378 primary configurations",
+  "new_acquisition": false,
+  "primary_selection": "kind == primary; retain original case_id and order",
+  "endpoint_scope": "0 < initial/terminal SOC fraction < 1",
+  "power_test": "Minimize uniform nonnegative overload over the original task polytope with total load <= import cap + inverter power + overload",
+  "cycle_test": "With zero overload, maximize sum of min(eta*P, eta*(cap-load), (cap-load)/eta)*dt over the task polytope",
+  "construction": "Mandatory discharge is positive(load-cap); available charge is min(P, positive(cap-load)); scale charge to restore terminal SOC; size from cumulative SOC excursion and endpoint fraction",
+  "comparator": "Minimize event-hour task allocation subject to compute, task and instantaneous electrical limits; then minimize allocation-weighted execution time within 1e-8 of first objective; size battery with unchanged Phase109 oracle",
+  "fallback": "Report raw comparator and min(comparator, rigid) separately, retaining infeasibility before fallback",
+  "classification_tolerance": 0.00002,
+  "save_witnesses": true,
+  "run_time_limit_seconds": 1800,
+  "reports": ["feasibility classification vs joint oracle", "power vs cycle failures", "raw and fallback baseline energy gaps", "all-schedule vs fixed-profile failures", "runtime", "weekly distributions"],
+  "no_claims": ["independent facility replication", "measured power or SLA", "new general LP theory", "uniform heuristic superiority", "causal or carbon benefits"]
+}

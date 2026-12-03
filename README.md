@@ -22,6 +22,13 @@ Keep the archive compressed. The input builder checks its SHA-256 against
 or job-level records. See [Weng et al., NSDI 2022](https://www.usenix.org/conference/nsdi22/presentation/weng)
 for data provenance.
 
+The upstream Alibaba GPU2020 dataset is distributed under
+[CC BY 4.0](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-gpu-v2020/LICENSE).
+The experiments filter single-instance V100 tasks, round release times to hourly
+slots and derive work from runtime and requested allocation. Deadline allowances
+and electrical scaling are model inputs. The upstream licence concerns the trace;
+no separate software reuse licence has been designated for this repository.
+
 ```text
 python experiment.py init run --trace /path/to/pai_task_table.tar.gz
 cd run
@@ -43,6 +50,29 @@ tables of the same names. To reproduce the individual task-movement experiment,
 run `python scripts/run_phase116_moves.py freeze --out moves` followed by
 `python scripts/run_phase116_moves.py score --out moves` from inside `run`.
 Generated task-level ledgers stay in the local work directory.
+
+## Additional diagnostics
+
+The top-level tables `fixed_profiles.csv`, `boundary_results.csv`,
+`profile_intervals.csv`, `mechanism.csv` and `sensitivity.csv` contain
+the fixed-profile mixed-integer, electrical-boundary, interval and one-factor
+comparisons. `week_by_time.csv` groups the timing results by week and call
+start. A lack of feasible service is recorded as such, not as a zero saving.
+To regenerate the diagnostics after input preparation, run these commands
+in order from inside the initialized work directory:
+
+```text
+python scripts/run_phase109.py
+python scripts/diagnose_phase109.py
+python scripts/run_phase110.py
+python scripts/check_phase110.py --standalone
+python scripts/run_phase111.py
+python scripts/check_phase111.py --standalone
+```
+
+The runs write detailed schedules and solver records locally under `outputs`.
+The grid checker compares both classifications (ordering and priority) and
+the corresponding energy results with the published timing table.
 
 ## Interpreting the comparisons
 

@@ -49,6 +49,10 @@ def init(work, trace):
     config = work / "data/raw/phase109/design.json"
     config.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / "design.json", config)
+    for phase in (110, 111, 112, 113):
+        phase_config = work / f"data/raw/phase{phase}/design.json"
+        phase_config.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / f"design_{phase}.json", phase_config)
     ref = work / "outputs/phase112/run1/configurations.csv"
     ref.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / "priority_reference.csv", ref)
@@ -75,9 +79,10 @@ def check_grid(work, full):
         result = solve_case(p)
         actual = case_metrics(p,result)
         audit_case(p,result)
-        if r["classification"] != actual["classification"]:
-            raise ValueError(("classification", r["case_id"]))
-        for key in ("joint_energy","priority_energy","rigid_energy"):
+        for key in ("classification", "sorting_classification"):
+            if r[key] != actual[key]:
+                raise ValueError((key, r["case_id"], actual[key], r[key]))
+        for key in ("joint_energy","priority_energy","rigid_energy","electrical_energy","sorting_gap"):
             expected = float(r[key] or "nan")
             if not (math.isnan(expected) and math.isnan(actual[key])) and not math.isclose(expected, actual[key],abs_tol=2e-5):
                 raise ValueError((key,r["case_id"],actual[key],expected))
